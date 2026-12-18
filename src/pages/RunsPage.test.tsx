@@ -16,5 +16,6 @@ test('loads runs when the page opens', async () => {
   render(<RunsPage />)
 
   expect(screen.getByText('Loading runs…')).toBeInTheDocument()
-  expect(await screen.findByText('8 runs')).toBeInTheDocument()
+  expect(await screen.findByText('Auth refactor')).toBeInTheDocument()
+  expect(screen.queryByText('Loading runs…')).not.toBeInTheDocument()
 })

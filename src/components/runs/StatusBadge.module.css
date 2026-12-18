@@ -1,0 +1,54 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.queued {
+  background: var(--color-queued-bg);
+  color: var(--color-queued);
+}
+
+.running {
+  background: var(--color-running-bg);
+  color: var(--color-running);
+}
+
+.running::before {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.succeeded {
+  background: var(--color-succeeded-bg);
+  color: var(--color-succeeded);
+}
+
+.failed {
+  background: var(--color-failed-bg);
+  color: var(--color-failed);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running::before {
+    animation: none;
+  }
+}

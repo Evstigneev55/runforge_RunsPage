@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { RunList } from '@/components/runs/RunList'
 import { useRunsStore } from '@/store/runsStore'
 import styles from './RunsPage.module.css'
 
@@ -26,7 +27,7 @@ export function RunsPage() {
 
       {loadStatus === 'loading' && <p>Loading runs…</p>}
       {loadStatus === 'error' && <p role="alert">{errorMessage}</p>}
-      {loadStatus === 'success' && <p>{runs.length} runs</p>}
+      {loadStatus === 'success' && <RunList runs={runs} />}
     </section>
   )
 }

@@ -11,6 +11,16 @@
   --color-border-strong: #0b1b34;
   --color-focus: #3b6fd8;
 
+  /* Run statuses */
+  --color-queued: #4a5468;
+  --color-queued-bg: #ebe6db;
+  --color-running: #1d4fae;
+  --color-running-bg: #dfe9fb;
+  --color-succeeded: #1c6b3a;
+  --color-succeeded-bg: #ddefe1;
+  --color-failed: #a32a1c;
+  --color-failed-bg: #fae1dd;
+
   /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'DM Serif Display', Georgia, serif;
