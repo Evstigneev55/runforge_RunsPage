@@ -1,9 +1,20 @@
 import { render, screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
+import { mockRuns } from '@/api/mockRuns'
+import { fetchRuns } from '@/api/runsApi'
+import { useRunsStore } from '@/store/runsStore'
 import { RunsPage } from './RunsPage'
 
-test('renders the page heading', () => {
+vi.mock('@/api/runsApi')
+
+beforeEach(() => {
+  vi.mocked(fetchRuns).mockReset().mockResolvedValue(mockRuns)
+  useRunsStore.setState(useRunsStore.getInitialState(), true)
+})
+
+test('loads runs when the page opens', async () => {
   render(<RunsPage />)
 
-  expect(screen.getByRole('heading', { name: 'Runs' })).toBeInTheDocument()
+  expect(screen.getByText('Loading runs…')).toBeInTheDocument()
+  expect(await screen.findByText('8 runs')).toBeInTheDocument()
 })
