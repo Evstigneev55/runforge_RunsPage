@@ -79,6 +79,19 @@ test('sorts runs by duration and keeps runs without duration last', async () => 
   expect(getVisibleRunNames().slice(-3)).toEqual(runsWithoutDuration)
 })
 
+test('keeps the filter, search and sorting in the URL', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  await user.click(screen.getByRole('button', { name: 'Failed' }))
+  await user.type(screen.getByRole('searchbox', { name: 'Search runs' }), 'payments')
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Sort runs' }), 'Oldest first')
+  expect(window.location.search).toBe('?status=failed&q=payments&sort=oldest')
+
+  await user.click(screen.getByRole('button', { name: 'All' }))
+  expect(window.location.search).toBe('?q=payments&sort=oldest')
+})
+
 test('shows an error and loads runs after a retry', async () => {
   vi.mocked(fetchRuns).mockRejectedValueOnce(new Error('Network down'))
   const user = userEvent.setup()

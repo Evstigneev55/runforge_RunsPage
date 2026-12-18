@@ -1,13 +1,7 @@
 import { useRunsStore } from '@/store/runsStore'
 import type { SortOption } from '@/types/run'
+import { SORT_LABELS } from '@/utils/sortRuns'
 import styles from './SortSelect.module.css'
-
-const SORT_LABELS: Record<SortOption, string> = {
-  newest: 'Newest first',
-  oldest: 'Oldest first',
-  longest: 'Longest first',
-  shortest: 'Shortest first',
-}
 
 export function SortSelect() {
   const sortOption = useRunsStore((state) => state.sortOption)

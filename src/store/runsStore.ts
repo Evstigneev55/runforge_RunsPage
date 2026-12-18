@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { fetchRuns } from '@/api/runsApi'
 import type { Run, SortOption, StatusFilterValue } from '@/types/run'
+import { readFilterParams, updateFilterParams } from '@/utils/filterParams'
 
 type LoadStatus = 'idle' | 'loading' | 'success' | 'error'
 
@@ -25,9 +26,7 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
   runs: [],
   loadStatus: 'idle',
   errorMessage: null,
-  statusFilter: 'all',
-  searchQuery: '',
-  sortOption: 'newest',
+  ...readFilterParams(window.location.search),
   selectedRunId: null,
 
   loadRuns: async () => {
@@ -53,3 +52,13 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
   openRun: (runId) => set({ selectedRunId: runId }),
   closeRun: () => set({ selectedRunId: null }),
 }))
+
+// Keeps the URL in sync, so a reload or a shared link opens the same list
+useRunsStore.subscribe((state) => {
+  const { pathname, search, hash } = window.location
+  const nextSearch = updateFilterParams(search, state)
+
+  if (nextSearch !== search) {
+    window.history.replaceState(null, '', `${pathname}${nextSearch}${hash}`)
+  }
+})

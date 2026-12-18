@@ -1,5 +1,12 @@
 import type { Run, SortOption } from '@/types/run'
 
+export const SORT_LABELS: Record<SortOption, string> = {
+  newest: 'Newest first',
+  oldest: 'Oldest first',
+  longest: 'Longest first',
+  shortest: 'Shortest first',
+}
+
 export function sortRuns(runs: Run[], sortOption: SortOption): Run[] {
   if (sortOption === 'newest' || sortOption === 'oldest') {
     const direction = sortOption === 'oldest' ? 1 : -1

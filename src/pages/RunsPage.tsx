@@ -25,7 +25,8 @@ export function RunsPage() {
     loadRuns()
   }, [loadRuns])
 
-  const visibleRuns = sortRuns(filterRuns(runs, statusFilter, searchQuery), sortOption)
+  const filteredRuns = filterRuns(runs, statusFilter, searchQuery)
+  const visibleRuns = sortRuns(filteredRuns, sortOption)
   const selectedRun = runs.find((run) => run.id === selectedRunId)
 
   return (
