@@ -13,6 +13,7 @@ type RunsState = {
   loadRuns: () => Promise<void>
   setStatusFilter: (statusFilter: StatusFilterValue) => void
   setSearchQuery: (searchQuery: string) => void
+  resetFilters: () => void
 }
 
 export const useRunsStore = create<RunsState>()((set, get) => ({
@@ -39,4 +40,5 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
 
   setStatusFilter: (statusFilter) => set({ statusFilter }),
   setSearchQuery: (searchQuery) => set({ searchQuery }),
+  resetFilters: () => set({ statusFilter: 'all', searchQuery: '' }),
 }))

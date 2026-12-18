@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { RunFilters } from '@/components/runs/RunFilters'
 import { RunList } from '@/components/runs/RunList'
+import { RunListSkeleton } from '@/components/runs/RunListSkeleton'
+import { StateMessage } from '@/components/runs/StateMessage'
 import { useRunsStore } from '@/store/runsStore'
 import { filterRuns } from '@/utils/filterRuns'
 import styles from './RunsPage.module.css'
@@ -12,6 +14,7 @@ export function RunsPage() {
   const statusFilter = useRunsStore((state) => state.statusFilter)
   const searchQuery = useRunsStore((state) => state.searchQuery)
   const loadRuns = useRunsStore((state) => state.loadRuns)
+  const resetFilters = useRunsStore((state) => state.resetFilters)
 
   useEffect(() => {
     loadRuns()
@@ -31,11 +34,31 @@ export function RunsPage() {
         <p className={styles.subtitle}>Agent runs in isolated workspaces: status, logs and results.</p>
       </header>
 
-      <RunFilters />
+      {loadStatus !== 'error' && <RunFilters />}
 
-      {loadStatus === 'loading' && <p>Loading runs…</p>}
-      {loadStatus === 'error' && <p role="alert">{errorMessage}</p>}
-      {loadStatus === 'success' && <RunList runs={visibleRuns} />}
+      {(loadStatus === 'idle' || loadStatus === 'loading') && <RunListSkeleton />}
+
+      {loadStatus === 'error' && (
+        <StateMessage
+          role="alert"
+          title="Could not load runs"
+          description={errorMessage}
+          actionLabel="Try again"
+          onAction={loadRuns}
+        />
+      )}
+
+      {loadStatus === 'success' && visibleRuns.length > 0 && <RunList runs={visibleRuns} />}
+
+      {loadStatus === 'success' && visibleRuns.length === 0 && (
+        <StateMessage
+          role="status"
+          title="No runs found"
+          description="Nothing matches the current search and status filter."
+          actionLabel="Reset search and filter"
+          onAction={resetFilters}
+        />
+      )}
     </section>
   )
 }

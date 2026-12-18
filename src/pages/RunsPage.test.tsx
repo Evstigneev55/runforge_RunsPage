@@ -63,3 +63,31 @@ test('applies the status filter and the search together', async () => {
 
   expect(getVisibleRunNames()).toEqual(['Refund webhook retries'])
 })
+
+test('shows an error and loads runs after a retry', async () => {
+  vi.mocked(fetchRuns).mockRejectedValueOnce(new Error('Network down'))
+  const user = userEvent.setup()
+  render(<RunsPage />)
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Network down')
+
+  await user.click(screen.getByRole('button', { name: 'Try again' }))
+
+  expect(await screen.findByRole('table')).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+})
+
+test('offers to reset the search and filter when nothing is found', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  await user.click(screen.getByRole('button', { name: 'Queued' }))
+  await user.type(screen.getByRole('searchbox', { name: 'Search runs' }), 'payments')
+  expect(screen.getByText('No runs found')).toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Reset search and filter' }))
+
+  expect(getVisibleRunNames()).toHaveLength(mockRuns.length)
+  expect(screen.getByRole('searchbox', { name: 'Search runs' })).toHaveValue('')
+  expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
+})
