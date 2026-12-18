@@ -64,6 +64,21 @@ test('applies the status filter and the search together', async () => {
   expect(getVisibleRunNames()).toEqual(['Refund webhook retries'])
 })
 
+test('sorts runs by duration and keeps runs without duration last', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+  const sortSelect = screen.getByRole('combobox', { name: 'Sort runs' })
+  const runsWithoutDuration = ['Update dependencies', 'Auth refactor', 'Refund webhook retries']
+
+  await user.selectOptions(sortSelect, 'Longest first')
+  expect(getVisibleRunNames()[0]).toBe('Add dark theme tokens')
+  expect(getVisibleRunNames().slice(-3)).toEqual(runsWithoutDuration)
+
+  await user.selectOptions(sortSelect, 'Shortest first')
+  expect(getVisibleRunNames()[0]).toBe('Clean up feature flags')
+  expect(getVisibleRunNames().slice(-3)).toEqual(runsWithoutDuration)
+})
+
 test('shows an error and loads runs after a retry', async () => {
   vi.mocked(fetchRuns).mockRejectedValueOnce(new Error('Network down'))
   const user = userEvent.setup()

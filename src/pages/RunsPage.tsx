@@ -6,6 +6,7 @@ import { RunListSkeleton } from '@/components/runs/RunListSkeleton'
 import { StateMessage } from '@/components/runs/StateMessage'
 import { useRunsStore } from '@/store/runsStore'
 import { filterRuns } from '@/utils/filterRuns'
+import { sortRuns } from '@/utils/sortRuns'
 import styles from './RunsPage.module.css'
 
 export function RunsPage() {
@@ -14,6 +15,7 @@ export function RunsPage() {
   const errorMessage = useRunsStore((state) => state.errorMessage)
   const statusFilter = useRunsStore((state) => state.statusFilter)
   const searchQuery = useRunsStore((state) => state.searchQuery)
+  const sortOption = useRunsStore((state) => state.sortOption)
   const selectedRunId = useRunsStore((state) => state.selectedRunId)
   const loadRuns = useRunsStore((state) => state.loadRuns)
   const resetFilters = useRunsStore((state) => state.resetFilters)
@@ -23,7 +25,7 @@ export function RunsPage() {
     loadRuns()
   }, [loadRuns])
 
-  const visibleRuns = filterRuns(runs, statusFilter, searchQuery)
+  const visibleRuns = sortRuns(filterRuns(runs, statusFilter, searchQuery), sortOption)
   const selectedRun = runs.find((run) => run.id === selectedRunId)
 
   return (
