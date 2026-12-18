@@ -1,3 +1,4 @@
+import { useRunsStore } from '@/store/runsStore'
 import type { Run } from '@/types/run'
 import { formatDate, formatDuration } from '@/utils/format'
 import styles from './RunList.module.css'
@@ -8,10 +9,16 @@ type RunRowProps = {
 }
 
 export function RunRow({ run }: RunRowProps) {
+  const openRun = useRunsStore((state) => state.openRun)
+
+  // The button makes the row available from the keyboard,
+  // its click bubbles up to the row
   return (
-    <tr className={styles.row}>
+    <tr className={styles.row} onClick={() => openRun(run.id)}>
       <th scope="row" className={styles.name}>
-        {run.name}
+        <button type="button" className={styles.openButton}>
+          {run.name}
+        </button>
       </th>
       <td className={styles.source}>
         <span className={styles.repository}>{run.repository}</span>

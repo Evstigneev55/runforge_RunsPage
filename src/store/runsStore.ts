@@ -10,10 +10,13 @@ type RunsState = {
   errorMessage: string | null
   statusFilter: StatusFilterValue
   searchQuery: string
+  selectedRunId: string | null
   loadRuns: () => Promise<void>
   setStatusFilter: (statusFilter: StatusFilterValue) => void
   setSearchQuery: (searchQuery: string) => void
   resetFilters: () => void
+  openRun: (runId: string) => void
+  closeRun: () => void
 }
 
 export const useRunsStore = create<RunsState>()((set, get) => ({
@@ -22,6 +25,7 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
   errorMessage: null,
   statusFilter: 'all',
   searchQuery: '',
+  selectedRunId: null,
 
   loadRuns: async () => {
     // StrictMode runs effects twice in development, so skip a duplicate request
@@ -41,4 +45,7 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
   setStatusFilter: (statusFilter) => set({ statusFilter }),
   setSearchQuery: (searchQuery) => set({ searchQuery }),
   resetFilters: () => set({ statusFilter: 'all', searchQuery: '' }),
+
+  openRun: (runId) => set({ selectedRunId: runId }),
+  closeRun: () => set({ selectedRunId: null }),
 }))

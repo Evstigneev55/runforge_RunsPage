@@ -30,6 +30,14 @@
   text-transform: uppercase;
 }
 
+.row {
+  cursor: pointer;
+}
+
+.row:hover {
+  background: var(--color-surface-muted);
+}
+
 .row :is(th, td) {
   padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--color-border);
@@ -38,6 +46,14 @@
 .name {
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.openButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
 }
 
 .repository,

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { RunDetails } from '@/components/runs/RunDetails'
 import { RunFilters } from '@/components/runs/RunFilters'
 import { RunList } from '@/components/runs/RunList'
 import { RunListSkeleton } from '@/components/runs/RunListSkeleton'
@@ -13,14 +14,17 @@ export function RunsPage() {
   const errorMessage = useRunsStore((state) => state.errorMessage)
   const statusFilter = useRunsStore((state) => state.statusFilter)
   const searchQuery = useRunsStore((state) => state.searchQuery)
+  const selectedRunId = useRunsStore((state) => state.selectedRunId)
   const loadRuns = useRunsStore((state) => state.loadRuns)
   const resetFilters = useRunsStore((state) => state.resetFilters)
+  const closeRun = useRunsStore((state) => state.closeRun)
 
   useEffect(() => {
     loadRuns()
   }, [loadRuns])
 
   const visibleRuns = filterRuns(runs, statusFilter, searchQuery)
+  const selectedRun = runs.find((run) => run.id === selectedRunId)
 
   return (
     <section className={styles.page} aria-labelledby="runs-title">
@@ -59,6 +63,8 @@ export function RunsPage() {
           onAction={resetFilters}
         />
       )}
+
+      {selectedRun && <RunDetails run={selectedRun} onClose={closeRun} />}
     </section>
   )
 }

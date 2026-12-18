@@ -56,6 +56,15 @@ body {
   padding: 0;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Keeps the page still while run details are open */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);

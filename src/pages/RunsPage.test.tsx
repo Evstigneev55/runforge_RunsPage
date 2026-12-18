@@ -91,3 +91,30 @@ test('offers to reset the search and filter when nothing is found', async () => 
   expect(screen.getByRole('searchbox', { name: 'Search runs' })).toHaveValue('')
   expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('opens run details and returns to the list', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  await user.click(screen.getByText('fix/checkout-tests'))
+
+  const details = screen.getByRole('dialog', { name: 'Fix checkout tests' })
+  expect(within(details).getByText('Tests passed: 58 / 58')).toBeInTheDocument()
+  expect(within(details).getByText(/Fixed 3 flaky checkout tests/)).toBeInTheDocument()
+
+  await user.click(within(details).getByRole('button', { name: 'Back to runs' }))
+
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('opens details of a run without duration and result from the keyboard', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  screen.getByRole('button', { name: 'Refund webhook retries' }).focus()
+  await user.keyboard('{Enter}')
+
+  const details = screen.getByRole('dialog', { name: 'Refund webhook retries' })
+  expect(within(details).getByText('—')).toBeInTheDocument()
+  expect(within(details).queryByRole('heading', { name: 'Result' })).not.toBeInTheDocument()
+})
