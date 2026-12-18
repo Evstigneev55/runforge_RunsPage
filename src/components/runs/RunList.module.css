@@ -30,7 +30,7 @@
   text-transform: uppercase;
 }
 
-.row td {
+.row :is(th, td) {
   padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--color-border);
 }
@@ -103,7 +103,7 @@
     background: var(--color-surface);
   }
 
-  .row td {
+  .row :is(th, td) {
     padding: 0;
     border: 0;
   }

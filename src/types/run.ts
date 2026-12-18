@@ -1,5 +1,7 @@
 export type RunStatus = 'queued' | 'running' | 'succeeded' | 'failed'
 
+export type StatusFilterValue = RunStatus | 'all'
+
 export type Run = {
   id: string
   name: string

@@ -10,7 +10,9 @@ type RunRowProps = {
 export function RunRow({ run }: RunRowProps) {
   return (
     <tr className={styles.row}>
-      <td className={styles.name}>{run.name}</td>
+      <th scope="row" className={styles.name}>
+        {run.name}
+      </th>
       <td className={styles.source}>
         <span className={styles.repository}>{run.repository}</span>
         <span className={styles.branch}>{run.branch}</span>

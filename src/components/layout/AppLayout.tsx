@@ -11,7 +11,7 @@ type AppLayoutProps = {
 export function AppLayout({ children }: AppLayoutProps) {
   return (
     <div className={styles.layout}>
-      <aside className={styles.sidebar}>
+      <header className={styles.sidebar}>
         <div className={styles.brand}>
           <span className={styles.logo} aria-hidden="true">
             <svg viewBox="0 0 32 32" width="28" height="28">
@@ -40,7 +40,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             ))}
           </ul>
         </nav>
-      </aside>
+      </header>
 
       <main className={styles.main}>{children}</main>
     </div>

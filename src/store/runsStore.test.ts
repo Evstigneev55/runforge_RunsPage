@@ -10,17 +10,6 @@ beforeEach(() => {
   useRunsStore.setState(useRunsStore.getInitialState(), true)
 })
 
-test('loads runs', async () => {
-  vi.mocked(fetchRuns).mockResolvedValue(mockRuns)
-
-  const request = useRunsStore.getState().loadRuns()
-  expect(useRunsStore.getState().loadStatus).toBe('loading')
-  await request
-
-  expect(useRunsStore.getState().loadStatus).toBe('success')
-  expect(useRunsStore.getState().runs).toEqual(mockRuns)
-})
-
 test('stores the error and recovers after a retry', async () => {
   vi.mocked(fetchRuns).mockRejectedValueOnce(new Error('Network down'))
   vi.mocked(fetchRuns).mockResolvedValueOnce(mockRuns)

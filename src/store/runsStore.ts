@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { fetchRuns } from '@/api/runsApi'
-import type { Run } from '@/types/run'
+import type { Run, StatusFilterValue } from '@/types/run'
 
 type LoadStatus = 'idle' | 'loading' | 'success' | 'error'
 
@@ -8,13 +8,19 @@ type RunsState = {
   runs: Run[]
   loadStatus: LoadStatus
   errorMessage: string | null
+  statusFilter: StatusFilterValue
+  searchQuery: string
   loadRuns: () => Promise<void>
+  setStatusFilter: (statusFilter: StatusFilterValue) => void
+  setSearchQuery: (searchQuery: string) => void
 }
 
 export const useRunsStore = create<RunsState>()((set, get) => ({
   runs: [],
   loadStatus: 'idle',
   errorMessage: null,
+  statusFilter: 'all',
+  searchQuery: '',
 
   loadRuns: async () => {
     // StrictMode runs effects twice in development, so skip a duplicate request
@@ -30,4 +36,7 @@ export const useRunsStore = create<RunsState>()((set, get) => ({
       set({ loadStatus: 'error', errorMessage })
     }
   },
+
+  setStatusFilter: (statusFilter) => set({ statusFilter }),
+  setSearchQuery: (searchQuery) => set({ searchQuery }),
 }))

@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { mockRuns } from '@/api/mockRuns'
 import { fetchRuns } from '@/api/runsApi'
@@ -12,10 +13,53 @@ beforeEach(() => {
   useRunsStore.setState(useRunsStore.getInitialState(), true)
 })
 
+async function renderLoadedPage() {
+  render(<RunsPage />)
+  await screen.findByRole('table')
+}
+
+function getVisibleRunNames() {
+  const [, ...runRows] = screen.getAllByRole('row')
+  return runRows.map((row) => within(row).getByRole('rowheader').textContent)
+}
+
 test('loads runs when the page opens', async () => {
   render(<RunsPage />)
 
   expect(screen.getByText('Loading runs…')).toBeInTheDocument()
   expect(await screen.findByText('Auth refactor')).toBeInTheDocument()
   expect(screen.queryByText('Loading runs…')).not.toBeInTheDocument()
+})
+
+test('filters runs by status', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  await user.click(screen.getByRole('button', { name: 'Failed' }))
+
+  expect(screen.getByRole('button', { name: 'Failed' })).toHaveAttribute('aria-pressed', 'true')
+  expect(getVisibleRunNames()).toEqual(['Migrate orders table', 'Refund webhook retries'])
+})
+
+test('searches runs by name or repository', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+  const searchInput = screen.getByRole('searchbox', { name: 'Search runs' })
+
+  await user.type(searchInput, 'AUTH')
+  expect(getVisibleRunNames()).toEqual(['Auth refactor'])
+
+  await user.clear(searchInput)
+  await user.type(searchInput, 'payments')
+  expect(getVisibleRunNames()).toEqual(['Fix checkout tests', 'Refund webhook retries'])
+})
+
+test('applies the status filter and the search together', async () => {
+  const user = userEvent.setup()
+  await renderLoadedPage()
+
+  await user.click(screen.getByRole('button', { name: 'Failed' }))
+  await user.type(screen.getByRole('searchbox', { name: 'Search runs' }), 'payments')
+
+  expect(getVisibleRunNames()).toEqual(['Refund webhook retries'])
 })
