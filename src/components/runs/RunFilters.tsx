@@ -5,12 +5,12 @@ import { StatusFilter } from './StatusFilter'
 
 export function RunFilters() {
   return (
-    <search className={styles.filters}>
+    <div role="search" className={styles.filters}>
       <StatusFilter />
       <div className={styles.controls}>
         <SearchInput />
         <SortSelect />
       </div>
-    </search>
+    </div>
   )
 }
